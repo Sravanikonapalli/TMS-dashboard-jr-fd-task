@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TMS Employee Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --sidebar-width: 240px;
+            --primary-blue: #0d6efd;
+            --bg-light: #f8f9fa;
+            --card-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Styling */
+        #sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: #fff;
+            border-right: 1px solid #dee2e6;
+            transition: all 0.3s ease-in-out;
+            z-index: 1050; 
+        }
+
+        /* Overlay Backdrop for Mobile */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1040;
+            transition: opacity 0.3s;
+        }
+
+        #content {
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .nav-link {
+            color: #6c757d;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-link.active {
+            background-color: #e7f1ff;
+            color: var(--primary-blue);
+            border-right: 4px solid var(--primary-blue);
+        }
+
+        /* Card Customization */
+        .stat-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .dashboard-card {
+            border: none;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .card-header {
+            background: transparent;
+            border-bottom: 1px solid #f0f0f0;
+            padding: 15px 20px;
+            font-weight: 600;
+        }
+
+        .btn-create {
+            background-color: #1a237e;
+            color: white;
+            border-radius: 8px;
+        }
+
+        /* Responsive Mobile Sidebar Logic */
+        @media (max-width: 992px) {
+            #sidebar {
+                left: calc(-1 * var(--sidebar-width));
+            }
+            #sidebar.active {
+                left: 0;
+            }
+            #sidebar.active + .sidebar-overlay {
+                display: block;
+            }
+            #content {
+                margin-left: 0;
+            }
+        }
+
+        .meeting-item {
+            border-left: 4px solid var(--primary-blue);
+            background: #f8faff;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<nav id="sidebar">
+    <ul class="nav flex-column">
+        <li class="nav-item"><a href="#" class="nav-link active"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+        <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-calendar-event"></i> Schedule</a></li>
+        <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-file-earmark-text"></i> Reports</a></li>
+        <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-people"></i> Employees</a></li>
+        <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-gear"></i> Settings</a></li>
+    </ul>
+</nav>
+
+<div class="sidebar-overlay" id="overlay"></div>
+
+<div id="content">
+    <button id="sidebarCollapse" class="btn btn-outline-secondary d-lg-none me-3">
+                <i class="bi bi-list"></i>
+    </button>
+    <div class="d-flex justify-content-between">
+        <div class="p-4">
+            <h4 class="text-danger fw-bold">CYNOSURE</h4>
+            <p class="small text-success">Employee Self Service</p>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <h2 class="text-primary fs-5 mb-0 d-none d-sm-block">Welcome Employee</h2>
+            <img src="https://i.postimg.cc/Vs0XhH45/a49746476a4f7aa85b22957ae56c13a5ab2f3403.png" class="rounded-circle" width="35" alt="profile">
+        </div>
+    </div>
+
+    <div class="bg-secondary-subtle rounded p-2 mb-3 d-flex justify-content-between align-items-center">
+        <h1 class="text-primary fw-bold fs-5 mb-0 px-2">Dashboard</h1>
+        <div class="dropdown">
+            <button class="btn btn-light btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                2025-2026
+            </button>
+        </div>
+    </div>
+
+    <header class="d-flex justify-content-between align-items-center mb-4">
+        <h5 class="mb-0 fw-bold">Hello sravani,</h5>
+        <button class="btn btn-create btn-sm">Create <i class="bi bi-plus-lg"></i></button>
+    </header>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card stat-card p-3 border-start border-4 border-success">
+                <small class="text-muted">Today's Meeting</small>
+                <h3 class="fw-bold mb-0 text-success" data-target="12">12</h3>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card stat-card p-3 border-start border-4 border-primary">
+                <small class="text-muted">Today's Task</small>
+                <h3 class="fw-bold mb-0 text-primary" data-target="12">12</h3>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card stat-card p-3 border-start border-4 border-warning">
+                <small class="text-muted">Total Pending Task</small>
+                <h3 class="fw-bold mb-0 text-warning" data-target="12">12</h3>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card stat-card p-3 border-start border-4 border-danger">
+                <small class="text-muted">Today's Meetings</small>
+                <h3 class="fw-bold mb-0 text-danger" data-target="12">12</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card dashboard-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>To Do List</span>
+                    <button class="btn btn-sm btn-primary py-0"><i class="bi bi-plus fs-5"></i></button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr class="text-muted small">
+                                    <th>TASK NAME</th>
+                                    <th>CATEGORY</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Design Task Management</td>
+                                    <td><span class="badge bg-info">Daily</span></td>
+                                    <td><input type="checkbox" class="form-check-input"></td>
+                                </tr>
+                                <tr>
+                                    <td>Design Wireframe</td>
+                                    <td><span class="badge bg-warning">Weekly</span></td>
+                                    <td><input type="checkbox" class="form-check-input"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card dashboard-card">
+                <div class="card-header">Ongoing Projects</div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>Update Employee Contact</span>
+                            <span>62%</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-primary" style="width: 62%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>Approve Leave Requests</span>
+                            <span>100%</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-success" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card dashboard-card">
+                <div class="card-header">Upcoming Meetings</div>
+                <div class="card-body">
+                    <div class="meeting-item">
+                        <div class="fw-bold small">Team Stand-up</div>
+                        <div class="text-muted" style="font-size: 0.75rem;"><i class="bi bi-clock"></i> 09:15 AM - 10:00 AM</div>
+                    </div>
+                    <div class="meeting-item" style="border-color: #6f42c1;">
+                        <div class="fw-bold small">Client Discussion</div>
+                        <div class="text-muted" style="font-size: 0.75rem;"><i class="bi bi-clock"></i> 11:30 AM - 12:30 PM</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card dashboard-card">
+                <div class="card-header d-flex justify-content-between">
+                    <span>Feed</span>
+                    <a href="#" class="small text-decoration-none" id="markRead">Mark all as read</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush small">
+                        <div class="list-group-item p-3 border-0 border-bottom">
+                            <strong>New Task Assigned</strong>
+                            <p class="mb-0 text-muted">By Ramesh Pandey (Team Lead)</p>
+                            <span class="text-primary small">12:30 PM</span>
+                        </div>
+                        <div class="list-group-item p-3 border-0 border-bottom bg-light">
+                            <strong>Task Approved</strong>
+                            <p class="mb-0 text-muted">Your App Design has been approved</p>
+                            <span class="text-muted small">Yesterday</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const sidebarCollapse = document.getElementById('sidebarCollapse');
+        const markReadBtn = document.getElementById('markRead');
+
+        // 1. Sidebar Toggle Logic (Open/Close)
+        const toggleSidebar = () => {
+            sidebar.classList.toggle('active');
+        };
+
+        const closeSidebar = () => {
+            sidebar.classList.remove('active');
+        };
+
+        // Open/Toggle with Button
+        sidebarCollapse.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleSidebar();
+        });
+
+        // Close when clicking the Overlay (Backdrop)
+        overlay.addEventListener('click', closeSidebar);
+
+        // Close when clicking any link inside the sidebar (on mobile)
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 992) {
+                    closeSidebar();
+                }
+            });
+        });
+
+        // 2. Mark as Read Functionality
+        if (markReadBtn) {
+            markReadBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const unreadItems = document.querySelectorAll('.list-group-item.bg-light');
+                unreadItems.forEach(item => item.classList.remove('bg-light'));
+                alert('All feeds have been marked as read.');
+            });
+        }
+
+    
+    });
+</script>
+
+</body>
+</html>
